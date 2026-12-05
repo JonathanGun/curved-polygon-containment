@@ -8,7 +8,9 @@
 
 Theorem A (with $N \mid M$, $N \ne M$) settles 69 site problems and Theorem C settles 98 that the site's bounds leave open. Lemma B and the disk case of Theorem A prove optimality, with the site's own bound as the value, for 1249 more. For four $K = -1$ triangle problems ($M = 4, 5, 6, 8$; the case $M = 6$ is also Theorem A and serves as a cross-check) and further cases listed in Section 9, a rigorous interval branch-and-bound brackets the optimum to relative width $2 \cdot 10^{-9}$; the four triangle cases come with a certificate and an independent checker that replays both bounds. The remaining 1744 problems (coprime $N, M$; $\gcd = 2$; $K < 0$ with $\gcd \ge 3$) are not settled, and feasibility is not decided for all of them. Concentric placement is not optimal in general when $K < 0$: for `curved/-1/10/12/1` ($\gcd = 2$) Section 9 proves an off-centre optimum strictly below the concentric value. For $K > 0$ and $\gcd = 2$ we conjecture that the optimum is concentric (Section 8).
 
-**Status.** Theorems A and C and Lemma B are proved in this document. Proposition D (Section 9) is computer-assisted; its arithmetic trusts only correctly rounded binary64 $+, -, \times$ (search) and mpmath's outward-rounded interval $+, -, \times, /, \sqrt{\ }$ and integer powers (certifier and checker), with every transcendental function evaluated as a power series with an explicit remainder bound. Not yet reviewed by a human mathematician. See the [changelog](#14-changelog).
+**New in v2: Lemma L and Proposition D′ (Section 9.2).** For $\gcd(N, M) \ge 2$, a closed-form inequality excludes every pose whose centre is within a small radius $r_0$ of the container's centre when the container is slightly below the concentric value $s_C$. With it, the branch-and-bound proves 14 further cases at $K = \pm 1$ (Table 9.2, all with certificates and an independent checker): in each, $s_{\mathrm{lo}} \le s^* \le s_C$ with $1 - s_{\mathrm{lo}}/s_C < 2.1 \cdot 10^{-9}$, so the concentric value is optimal to within about $10^{-9}$ (exact optimality is not claimed). Three of them ($K = -1$, $\gcd \ge 3$) lie outside Theorem C, and the three $K = 1$ cases are evidence for Conjecture E.
+
+**Status.** Theorems A and C and Lemma B are proved in this document. Propositions D and D′ (Section 9) are computer-assisted; their arithmetic trusts only correctly rounded binary64 $+, -, \times$ (search) and mpmath's outward-rounded interval $+, -, \times, /, \sqrt{\ }$ and integer powers (certifier and checker), with every transcendental function evaluated as a power series with an explicit remainder bound. Not yet reviewed by a human mathematician. See the [changelog](#14-changelog).
 
 **Credit.** Prepared by joegun.
 
@@ -63,7 +65,7 @@ $$
 \mathrm{tn}_K(\mathrm{side}_h(h)/2) = \mathrm{sn}_K(h)\tan(\pi/M), \qquad \mathrm{sn}_K(\mathrm{side}_R(R_c)/2) = \mathrm{sn}_K(R_c)\sin(\pi/M).
 $$
 
-**Labels.** As on the site's other proof pages, remarks labelled [CALC] rest on a computation and are outside the proofs of Theorems A and C and Lemma B. Proposition D is a computer-assisted statement; Section 9 says exactly what the computer checks.
+**Labels.** As on the site's other proof pages, remarks labelled [CALC] rest on a computation and are outside the proofs of Theorems A and C and Lemma B. Propositions D and D′ are computer-assisted statements; Section 9 says exactly what the computer checks.
 
 ## 2. Results
 
@@ -91,6 +93,10 @@ provided a container with this apothem exists (always for $K > 0$; for $K < 0$ w
 
 **Proposition D (computer-assisted).** For each case $(K, N, M)$ in Table 9.1, no piece fits in the regular $M$-gon of side $s_{\mathrm{lo}}$ and some piece fits in the one of side $s_{\mathrm{hi}}$, with $s_{\mathrm{hi}}/s_{\mathrm{lo}} - 1 < 2.1 \cdot 10^{-9}$. By the nesting of Section 1, no piece fits in any smaller container either, so $s_{\mathrm{lo}} \le s^* \le s_{\mathrm{hi}}$.
 
+**Lemma L (local bound at the centre; Section 9.2).** Let $K \ne 0$, $d = \gcd(N, M) \ge 2$ and $L = \mathrm{lcm}(N, M)$. If a regular $N$-gon with circumradius $R_N$ whose centre is at distance $r$ from $O$ lies in the container with apothem $h$, then $\mathrm{tn}_K(h) \ge \Lambda_d(r)\mathrm{tn}_K(h_C)$, with $\Lambda_d$ given in Section 9.2 ($\Lambda_d(0) = 1$).
+
+**Proposition D′ (computer-assisted).** For each case $(K, N, M)$ in Table 9.2 ($K = \pm 1$, $\gcd(N, M) \ge 2$), $s_{\mathrm{lo}} \le s^* \le s_C < s_{\mathrm{hi}}$ with $s_{\mathrm{lo}} < s_C$ and $s_{\mathrm{hi}}/s_{\mathrm{lo}} - 1 < 2.1 \cdot 10^{-9}$. So $s_C$ is optimal to within about $10^{-9}$ relative; exact optimality is not claimed.
+
 **Conjecture E (concentric optimality for $K > 0$, $\gcd = 2$).** For $K > 0$ and $\gcd(N, M) = 2$, $s^*(K, N, M) = s_C$. At $K = 0$ concentric optimality for $\gcd \ge 2$ is part of the theorem of Dilworth and Mane [DM10]. For $K < 0$ the analogue is false (Section 8).
 
 **Consequences for the site** (Section 10; every id is in `theorem_cases.csv`). Of the 9900 problems `curved/K/N/M/1`:
@@ -107,7 +113,7 @@ provided a container with this apothem exists (always for $K > 0$; for $K < 0$ w
 | not settled: $\gcd(N, M) = 2$ | 347 | Section 8; Conjecture E for $K > 0$ |
 | not settled: $K < 0$, $\gcd(N, M) \ge 3$ | 145 | Section 8 |
 
-"Not settled" includes problems that may be infeasible: Lemma B does not exclude them, but some (for example `curved/-1/4/3/1`, listed as infeasible by the site) admit no container. Proposition D covers individual problems at $K = \pm 1$ (Section 9); some of them are settled by Theorems A or C and serve as cross-checks (column "thm" of Table 9.1).
+"Not settled" includes problems that may be infeasible: Lemma B does not exclude them, but some (for example `curved/-1/4/3/1`, listed as infeasible by the site) admit no container. Propositions D and D′ cover individual problems at $K = \pm 1$ (Section 9); some of them are settled by Theorems A or C and serve as cross-checks (column "thm" of Tables 9.1 and 9.2).
 
 ## 3. Facts about the model
 
@@ -249,13 +255,15 @@ The 1744 problems not settled above are:
 
 Some of these problems are infeasible (no container holds the piece), but Lemma B does not show it; this page does not decide feasibility for them.
 
-**Concentric placement fails for $K < 0$.** Table 9.1 contains `curved/-1/10/12/1` ($\gcd = 2$). Its proven upper bound $s_{\mathrm{hi}}$ (a pose with centre at distance about $0.095$ from $O$, checked by the site's certifier) is about $0.33\%$ below $s_C$. So for $K < 0$ the analogue of the Dilworth–Mane theorem is false. [CALC] Floating-point searches suggest the gap grows with $|K|$, and at strongly negative $K$ there are cases with $\gcd \ge 2$ (for example $K = -6.519717439579256$ with $(N, M) = (6, 9)$) where no concentric container exists at all but an off-centre one does. Other $K < 0$, $\gcd \ge 2$ cases in Table 9.1 do have concentric optima (column "concentric").
+**Concentric placement fails for $K < 0$.** Table 9.1 contains `curved/-1/10/12/1` ($\gcd = 2$). Its proven upper bound $s_{\mathrm{hi}}$ (a pose with centre at distance about $0.095$ from $O$, checked by the site's certifier) is about $0.33\%$ below $s_C$. So for $K < 0$ the analogue of the Dilworth–Mane theorem is false. [CALC] Floating-point searches suggest the gap grows with $|K|$, and at strongly negative $K$ there are cases with $\gcd \ge 2$ (for example $K = -6.519717439579256$ with $(N, M) = (6, 9)$) where no concentric container exists at all but an off-centre one does. Other $K < 0$, $\gcd \ge 2$ cases in Table 9.1 have concentric optimisers (column "concentric"). For the eleven $K = -1$ cases of Table 9.2 the concentric value is now proved optimal to within about $10^{-9}$ ($s_{\mathrm{lo}} \le s^* \le s_C$, Proposition D′), not exactly.
 
 **Conjecture E.** For $K > 0$ and $\gcd(N, M) = 2$, some optimal placement is concentric, so $s^* = s_C$ (Proposition C₀).
 
-*Evidence* [CALC]. At $K = 1$ every $\gcd = 2$ case of Table 9.1 has $s^* = s_C$ within the bracket. Multistart floating-point searches over all poses (run during review, not part of the package scripts) found the concentric placement optimal for $(N, M) = (4, 6), (6, 4), (6, 8), (4, 10), (6, 10)$ at $K = 1$ and $(4, 6), (4, 10)$ at $K = 1.225778283313099$. At $K = 0$ the statement is part of the main theorem of [DM10], where the optimal polygons are concentric if and only if $\gcd(m, n) > 1$ (as stated in its abstract; we have not checked their proof). The averaging argument of Section 7 nearly works: for $K > 0$ the obstruction is only the anisotropy of Remark 3.
+*Evidence.* The three $K = 1$, $\gcd = 2$ cases of Table 9.2, `curved/1/4/6/1`, `curved/1/4/10/1` and `curved/1/6/10/1`, are now proved to within about $10^{-9}$ of $s_C$: $s_{\mathrm{lo}} \le s^* \le s_C$ with $1 - s_{\mathrm{lo}}/s_C < 2.1 \cdot 10^{-9}$ (Proposition D′). This is not a proof of $s^* = s_C$; Remark 2 of Section 9.2 explains why Lemma L cannot give exactness here. [CALC] At $K = 1$ every $\gcd = 2$ case of Table 9.1 has $s^* = s_C$ within the bracket. Multistart floating-point searches over all poses (run during review, not part of the package scripts) found the concentric placement optimal for $(N, M) = (4, 6), (6, 4), (6, 8), (4, 10), (6, 10)$ at $K = 1$ and $(4, 6), (4, 10)$ at $K = 1.225778283313099$. At $K = 0$ the statement is part of the main theorem of [DM10], where the optimal polygons are concentric if and only if $\gcd(m, n) > 1$ (as stated in its abstract; we have not checked their proof). The averaging argument of Section 7 nearly works: for $K > 0$ the obstruction is only the anisotropy of Remark 3.
 
 ## 9. Computer-assisted cases
+
+### 9.1 Branch-and-bound on the full pose box
 
 **Method.** For a case $(K, N, M)$ with $K = \pm1$:
 
@@ -372,8 +380,157 @@ The search and the checker share a trusted base: the site's `certify.Geometry` (
 <!-- END TABLE 9.1 -->
 
 <!-- BEGIN ADDITIONAL CASES -->
-**Additional cases, to follow (not claimed).** These were run in the earlier floating-point version of this work but the rigorous search did not finish within the per-case limit of this version (10 to 15 minutes on one core); all have $\gcd \ge 2$, the slow situation of Section 11: `curved/-1/4/10/1`, `curved/-1/6/9/1`, `curved/-1/6/10/1`, `curved/-1/8/10/1`, `curved/-1/8/12/1`, `curved/-1/10/6/1`, `curved/-1/12/9/1`, `curved/-1/12/10/1`, `curved/1/4/10/1`, `curved/1/6/10/1`, `curved/-1/4/6/1`, `curved/1/4/6/1`, `curved/-1/8/6/1`, `curved/-1/3/9/1`. The floating-point optimiser finds no fitting pose for `curved/-1/4/3/1`, `curved/-1/7/4/1`, `curved/-1/9/5/1`, `curved/-1/11/6/1`. The site lists `curved/-1/4/3/1` as infeasible. Feasibility of `curved/-1/7/4/1`, `curved/-1/9/5/1`, `curved/-1/11/6/1` is not decided here.
+**Additional cases.** The 14 cases listed here as "to follow" in v1 (`curved/-1/4/10/1`, `curved/-1/6/9/1`, `curved/-1/6/10/1`, `curved/-1/8/10/1`, `curved/-1/8/12/1`, `curved/-1/10/6/1`, `curved/-1/12/9/1`, `curved/-1/12/10/1`, `curved/1/4/10/1`, `curved/1/6/10/1`, `curved/-1/4/6/1`, `curved/1/4/6/1`, `curved/-1/8/6/1`, `curved/-1/3/9/1`) are now proved in Section 9.2 (Table 9.2). The floating-point optimiser finds no fitting pose for `curved/-1/4/3/1`, `curved/-1/7/4/1`, `curved/-1/9/5/1`, `curved/-1/11/6/1`. The site lists `curved/-1/4/3/1` as infeasible. Feasibility of `curved/-1/7/4/1`, `curved/-1/9/5/1`, `curved/-1/11/6/1` is not decided here.
 <!-- END ADDITIONAL CASES -->
+
+### 9.2 Concentric optima: a local lemma at the centre
+
+*Motivation (heuristic, not part of any proof).* Let $d = \gcd(N, M) \ge 2$ and suppose the optimum is concentric. At the optimal orientation several pairs (vertex $k$, wall $j$) are active at once: by Lemma 2 these are the pairs with $\alpha_k - \beta_j \equiv \pm\pi/L$. At a side $s_{\mathrm{lo}}$ slightly below $s_C$ every pose is infeasible, but near $\rho = 0$ only by a small margin, while each single function $f_{kj}$ has a first-order term in $(\rho, \theta)$ there. So a box touching $\rho = 0$ is closed by a single pair only if it is very small. [CALC] With the side margin $10^{-9}$, twelve cases used up $4 \cdot 10^8$ boxes without finishing (run of 2026-12-06, `v2/rerun2/`). The fix below averages the pairs that a rotation by $2\pi/d$ permutes. The average has no first-order term in the centre offset, so a whole disc of centres is excluded in closed form. Outside that disc the first-order terms of single pairs are large enough for the branch-and-bound to close boxes quickly.
+
+**Setting.** Let $G = T R(\theta)$ as in Section 7. The centre $c = GO$ is at distance $r$ from $O$ in direction $e = (\cos\varphi, \sin\varphi)$; in the coordinates of Section 9.1, $r = \rho$. Write $c_r = \mathrm{cs}_K(r)$ and $s_r = \mathrm{sn}_K(r)$. The vertices of the piece are $v_k = T w_k$, with $w_k = (\mathrm{cs}_K(R_N), \mathrm{sn}_K(R_N) a_k)$, $a_k = (\cos\alpha_k, \sin\alpha_k)$ and $\alpha_k = \theta + \pi/2 + 2\pi k/N$. The walls of the container with apothem $h$ are $n_j = (-\mathrm{sn}_K(h), \mathrm{cs}_K(h) b_j)$, with $b_j = (\cos\beta_j, \sin\beta_j)$ and $\beta_j = -\pi/2 + 2\pi j/M$. Put
+
+$$
+X = \mathrm{cs}_K(h)\mathrm{sn}_K(R_N), \qquad Y = \mathrm{sn}_K(h)\mathrm{cs}_K(R_N), \qquad f_{kj} = n_j \cdot v_k .
+$$
+
+For $K > 0$ the conventions of Section 1 put the container, hence the piece and its centre, in the open hemisphere around $O$, so $c_r > 0$, $\mathrm{cs}_K(h) > 0$ and $\mathrm{cs}_K(R_N) > 0$; for $K < 0$ these hold trivially. In particular $X > 0$. If the piece lies in the container, its vertices lie in $C$, so $f_{kj} \le 0$ for all $k, j$ by the definition of $C$ (Section 1).
+
+**Step 1: exact expansion in $r$.** Use the matrix $T$ of Section 7:
+
+$$
+f_{kj} = P_{kj} + (c_r - 1)Q_{kj} + s_r S_{kj},
+$$
+$$
+P_{kj} = -Y + X\cos(\alpha_k - \beta_j), \quad Q_{kj} = -Y + X(e\cdot a_k)(e\cdot b_j), \quad S_{kj} = e\cdot\bigl(K\mathrm{sn}_K(h)\mathrm{sn}_K(R_N)a_k + \mathrm{cs}_K(R_N)\mathrm{cs}_K(h)b_j\bigr).
+$$
+
+To check this, expand $n_j \cdot T w_k$ using $T w = (c_r w_0 - K s_r (e \cdot w),\ s_r w_0 e + w + (c_r - 1)(e\cdot w)e)$, and write $c_r = 1 + (c_r - 1)$ in the term $c_r n_{j,0} w_0$.
+
+**Step 2: averaging over a class.** Let $\Gamma = \{(iN/d, iM/d) : 0 \le i < d\} \subset \mathbb Z_N \times \mathbb Z_M$, and call the coset $(k, j) + \Gamma$ the *class* of $(k, j)$. On a class:
+
+- $\alpha_k - \beta_j$ takes one value $\delta$ mod $2\pi$;
+- $a_k$ and $b_j$ are both rotated by $2\pi i/d$;
+- $\alpha_k + \beta_j$ moves by $4\pi i/d$.
+
+The direction $e$ is that of the given pose and stays fixed; only the index pair moves. Let $\bar g$ be the mean of $f_{kj}$ over a class. Since $d \ge 2$, the $d$ rotated vectors sum to zero, so the mean of $S_{kj}$ is $0$. Next,
+
+$$
+(e\cdot a_k)(e\cdot b_j) = \tfrac12\cos(\alpha_k - \beta_j) + \tfrac12\cos(2\varphi - \alpha_k - \beta_j).
+$$
+
+The mean of the second term is $0$ if $d \ge 3$, because $4\pi/d \not\equiv 0 \pmod{2\pi}$. If $d = 2$ it equals $\tfrac12\cos(2\varphi - \sigma)$, where $\sigma \equiv \alpha_k + \beta_j$ is constant on the class mod $2\pi$. Hence, exactly,
+
+$$
+2\bar g = X\cos\delta\,(1 + c_r) + \epsilon_d (c_r - 1) X \cos(2\varphi - \sigma) - 2 c_r Y, \qquad \epsilon_d = [d = 2]. \tag{L1}
+$$
+
+**Lemma L.** Let $K \ne 0$, $d = \gcd(N, M) \ge 2$ and $L = \mathrm{lcm}(N, M)$. Suppose a regular $N$-gon with circumradius $R_N$, whose centre is at distance $r$ from $O$, lies in the regular $M$-gon with apothem $h$ (with the conventions of Section 1). Then $E(c_r) \le 0$, where $c_r = \mathrm{cs}_K(r)$ and
+
+$$
+E(t) = X\cos(\pi/L)(1 + t) - \epsilon_d X|1 - t| - 2tY .
+$$
+
+Equivalently, after dividing by $2c_r\,\mathrm{cs}_K(h)\mathrm{cs}_K(R_N) > 0$ and using $\mathrm{tn}_K(h_C) = \cos(\pi/L)\mathrm{tn}_K(R_N)$:
+
+$$
+\mathrm{tn}_K(h) \ge \Lambda_d(r)\,\mathrm{tn}_K(h_C), \qquad \Lambda_d(r) = \frac{1 + c_r}{2c_r} - \epsilon_d\frac{|1 - c_r|}{2c_r\cos(\pi/L)} .
+$$
+
+(The side length of the $N$-gon is not used, only its circumradius.)
+
+*Proof.* By Lemma 2 the values of $\alpha_k - \beta_j$ form a coset of $\frac{2\pi}{L}\mathbb Z$, so some pair has $\cos(\alpha_k - \beta_j) \ge \cos(\pi/L)$, and then its whole class has this $\delta$. In (L1) the coefficient $X(1 + c_r)$ of $\cos\delta$ is $\ge 0$ (this is the only place $1 + c_r \ge 0$ is used), and $|\cos(2\varphi - \sigma)| \le 1$. So for this class $2\bar g \ge E(c_r)$. The piece lies in the container, so every $f_{kj} \le 0$, hence $\bar g \le 0$. $\square$
+
+*Remarks.*
+
+1. For $d \ge 3$, $\Lambda_d(r) = (1 + c_r)/(2c_r)$ is the factor $\lambda$ of Section 7, and Lemma L is the quantitative form of that averaging argument. For $K > 0$, $\Lambda_d \ge 1$, so Lemma L gives $h \ge h_C$: a second, shorter proof of Theorem C. In the formal limit $K \to 0$, $c_r \equiv 1$ and $\Lambda_d \equiv 1$, the concentric bound $h \ge h_C$, consistent with the concentric optimality for $\gcd \ge 2$ at $K = 0$ stated in [DM10]. For $K < 0$, $\Lambda_d(r) < 1$ when $r > 0$.
+2. For $d = 2$ and $K > 0$, $\Lambda_2(r) < 1$ when $r > 0$ (because $\cos(\pi/L) < 1$), so Lemma L does not prove Conjecture E, and the method of this section cannot reach exact concentric optimality there. This matches Remark 3 of Section 7.
+3. [CALC] Lemma L was also checked in floating point against the size needed by each feasible pose among 24,000 random ones ($r \le 0.3$, six $(K, N, M)$ triples). The smallest value of $\mathrm{tn}_K(h)/(\Lambda_d(r)\mathrm{tn}_K(h_C)) - 1$ was $+2.9 \cdot 10^{-4}$ (`v2/selftest.py`).
+
+**Corollary L′ (the disc).** Let $K = \pm 1$. Fix a container of side $s_{\mathrm{lo}}$ (apothem $h$) and a binary64 number $r_0 \in (0, 1)$. If $E(1) > 0$ and $E(\mathrm{cs}_K(r_0)) > 0$, then no piece whose centre is within $r_0$ of $O$ lies in the container, whatever its orientation.
+
+*Proof.* For $0 \le r \le r_0$, $c_r = \mathrm{cs}_K(r)$ lies between $1$ and $\mathrm{cs}_K(r_0)$, because $\mathrm{cs}_K$ is monotone on $[0, r_0]$ (here $K = \pm 1$ and $r_0 < 1 < \pi$). On that interval $|1 - t|$ is $t - 1$ ($K < 0$) or $1 - t$ ($K > 0$), so $E$ is affine there. Its minimum is therefore attained at an endpoint, so $E(c_r) > 0$, which contradicts Lemma L. $\square$
+
+Evaluating $E$ only at the two endpoints, in interval arithmetic, is enough: the true values lie in the computed enclosures, and affinity is a property of the true function.
+
+*Size of the disc* [CALC]. $E(1) = 2(X\cos(\pi/L) - Y) > 0$ says exactly $h < h_C$. Write $\eta = 1 - \mathrm{tn}_K(h)/\mathrm{tn}_K(h_C)$, a margin in $\mathrm{tn}_K$ of the apothem; it is not the side margin $10^{-9}$, and the ratio between the two varies from case to case. Since $c_r = 1 - Kr^2/2 + O(r^4)$,
+
+$$
+\Lambda_d(r) = 1 - \kappa\,\frac{r^2}{4} + O(r^4), \qquad \kappa = \begin{cases} 1 & K < 0,\ d \ge 3, \\ 1 + \sec(\pi/L) & K < 0,\ d = 2, \\ \sec(\pi/L) - 1 & K > 0,\ d = 2, \end{cases}
+$$
+
+so the largest admissible radius is $r_0 \approx 2\sqrt{\eta/\kappa}$. (For $K > 0$ and $d \ge 3$, $\Lambda_d \ge 1$ and the disc is not needed: that is Theorem C.) In Table 9.2, $\eta$ runs from $4.8 \cdot 10^{-11}$ (`curved/-1/10/6/1`) to $7.4 \cdot 10^{-10}$ (`curved/-1/3/9/1`) at $K = -1$, and from $1.9 \cdot 10^{-9}$ to $1.3 \cdot 10^{-8}$ at $K = 1$. The formula reproduces every $r_0$ of the table to four digits: $9.8 \cdot 10^{-6}$ to $5.5 \cdot 10^{-5}$ at $K = -1$, and $4.7 \cdot 10^{-4}$ to $3.1 \cdot 10^{-3}$ at $K = 1$, where $\kappa = \sec(\pi/L) - 1$ is small.
+
+**Method for the cases of Table 9.2.**
+
+1. *Candidate and upper bound.* As in Section 9.1. The pose found by the optimiser, as exact binary64 numbers $(x, y, \theta)$ (here $|x|, |y| < 2 \cdot 10^{-16}$; the argument does not use that the pose is concentric), is certified with `certify.transform` to lie strictly inside the container of side $s_{\mathrm{hi}} = s_{\mathrm{opt}}(1 + 10^{-9})$. Here $s_{\mathrm{lo}} = s_{\mathrm{opt}}(1 - 10^{-9})$, and [CALC] $s_{\mathrm{opt}}$ agrees with the closed form $s_C$ to about $10^{-15}$.
+2. *Disc.* $r_0$ is the largest binary64 number, found by bisection, for which $E(1) > 0$ and $E(\mathrm{cs}_K(r_0)) > 0$ hold in 256-bit interval arithmetic. The constants are $\mathrm{sn}_K(h)$ and $\mathrm{cs}_K(h)$ of the container of side $s_{\mathrm{lo}}$, $\mathrm{cs}_K(R_N)$ and $\mathrm{sn}_K(R_N)$ from `certify.Geometry`, and $\cos(\pi/L)$ and $\mathrm{cs}_K(r_0)$ from the series of `rigorous.py`. Corollary L′ then excludes $\rho \le r_0$. The bisection only proposes $r_0$; the checker re-verifies it as a fixed binary64 input.
+3. *The rest.* This is the branch-and-bound of Section 9.1, with the same test, enclosures, arithmetic and bisection rule, on the root box $[r_0, \rho_{\max}] \times [0, \pi/M] \times [0, 2\pi/N]$. The symmetry reductions of Section 9.1 preserve $\rho$, so they map the region $\rho \ge r_0$ into itself, and Corollary L′ covers every direction and orientation at $\rho \le r_0$. The closed disc and the box overlap on $\rho = r_0$, so the two parts together cover every pose.
+
+**Checker.** `v2/p1v2_check.py` replays a certificate without importing the search code (`p1_search.py`, `fiv.py`, `v2/p1v2_search.py`, `v2/local_lemma.py`). It:
+
+- checks that $N, M$ are integers $\ge 3$, $\gcd(N, M) \ge 2$ and $K = \pm 1$;
+- re-evaluates $E(1)$, $E(\mathrm{cs}_K(r_0))$ and, for $K > 0$, $\mathrm{cs}_K(r_0) > 0$ at 256 bits. It computes $\mathrm{sn}_K(h)$ from $\mathrm{tn}_K(s_{\mathrm{lo}}/2) = \mathrm{sn}_K(h)\tan(\pi/M)$; this is the formula `certify.Geometry.container` also uses, evaluated in a separate code path;
+- checks that the root box has lower corner exactly $(r_0, 0, 0)$, and its upper corner as in Section 9.1;
+- re-certifies the upper pose at $s_{\mathrm{hi}}$, checks $s_{\mathrm{lo}} < s_{\mathrm{hi}}$ and $s_{\mathrm{hi}}/s_{\mathrm{lo}} - 1 < 2.1 \cdot 10^{-9}$ exactly, and checks $s_C < s_{\mathrm{hi}}$ by showing $E(1) < 0$ for the container of side $s_{\mathrm{hi}}$ (256-bit intervals);
+- replays the tree, checks that every leaf's pair index lies in $[0, NM)$, and closes every leaf with `p1_check.closes` (80-bit mpmath, forward-mode AD mean-value form), as in Section 9.1.
+
+Every check raises an exception on failure. An exception of any kind while checking a certificate marks that certificate FAILED, and the remaining certificates are still checked. `v2/selftest.py` confirms that the checker rejects each of the following:
+
+- $r_0$ enlarged by a factor 1.5 (rejected by Lemma L);
+- the header $r_0$ halved, which leaves a gap below the root box;
+- $s_{\mathrm{lo}}$ replaced by $s_{\mathrm{hi}} > s_C$ (rejected because $E(1) \le 0$);
+- one leaf dropped;
+- a wrong pair on a leaf, and a pair index equal to $NM$;
+- a case relabelled with $\gcd = 1$, with $N < 0$, or with $M = 0$ (disk container, not covered by Lemma L);
+- $s_{\mathrm{hi}}$ below $s_{\mathrm{lo}}$, and $s_{\mathrm{hi}}$ between $s_{\mathrm{lo}}$ and $s_C$.
+
+The trusted base is that of Section 9.1: correctly rounded binary64 $+, -, \times$ (search only); mpmath's outward-rounded interval $+, -, \times, /, \sqrt{\ }$ and integer powers; and the series of `rigorous.py` and `certify.Geometry`.
+
+**Proposition D′ (computer-assisted).** For each case of Table 9.2, no piece fits in the regular $M$-gon of side $s_{\mathrm{lo}}$, and the certified pose fits in the one of side $s_{\mathrm{hi}}$, with $s_{\mathrm{hi}}/s_{\mathrm{lo}} - 1 < 2.1 \cdot 10^{-9}$. Moreover $s_{\mathrm{lo}} < s_C < s_{\mathrm{hi}}$ (the checker verifies $E(1) > 0$ at $s_{\mathrm{lo}}$ and $E(1) < 0$ at $s_{\mathrm{hi}}$). Since $h_C$ is below the apothem of the container of side $s_{\mathrm{hi}}$, which exists, the concentric container of Proposition C₀ exists, and $s^* \le s_C$. Hence
+
+$$
+s_{\mathrm{lo}} \le s^* \le s_C, \qquad 1 - s_{\mathrm{lo}}/s_C < 2.1 \cdot 10^{-9}\ \text{(proved)}, \qquad 1 - s_{\mathrm{lo}}/s_C \approx 1.0 \cdot 10^{-9}\ \text{[CALC]}.
+$$
+
+So the concentric value $s_C$ is optimal to within about $10^{-9}$ relative. Exact optimality of $s_C$ is not claimed: an off-centre pose with side in $[s_{\mathrm{lo}}, s_C)$ is not excluded.
+
+**Table 9.2.** Cases proved by Lemma L and branch-and-bound. Columns:
+
+- $s_{\mathrm{lo}}$, $s_{\mathrm{hi}}$: rounded outward to 10 decimals ($s_{\mathrm{lo}}$ down, $s_{\mathrm{hi}}$ up). The exact values are the binary64 numbers in the certificates.
+- $s_C$: the closed form of Proposition C₀ (13 digits, display only).
+- $r_0$: radius of the disc excluded by Corollary L′.
+- boxes: boxes in the branch-and-bound on $\rho \ge r_0$.
+- v1 boxes: the 2026-12-06 run of `p1_search.py` on the full box at the same $s_{\mathrm{lo}}$. "budget" means it stopped unproved at $4 \cdot 10^8$ boxes.
+- search, check: wall time on one shared core at `nice -n 19` (check: from `v2/check.log`).
+- thm: already settled by a theorem of this page (a cross-check).
+
+| id | gcd | $s_C$ | $s_{\mathrm{lo}}$ | $s_{\mathrm{hi}}$ | $r_0$ | boxes | v1 boxes | search | check | thm |
+|---|---:|---|---|---|---:|---:|---:|---:|---:|---|
+| `curved/-1/3/9/1` | 3 | 0.4087419152859 | 0.4087419148 | 0.4087419157 | 5.46e-05 | 9,203 | 4.0e8 budget | 0.8 s | 7 s | A |
+| `curved/-1/4/6/1` | 2 | 0.8561166647127 | 0.8561166638 | 0.8561166656 | 3.42e-05 | 25,453 | 4.0e8 budget | 1.0 s | 18 s |  |
+| `curved/-1/4/10/1` | 2 | 0.4788282738685 | 0.4788282733 | 0.4788282744 | 3.54e-05 | 23,367 | 4.0e8 budget | 1.3 s | 17 s |  |
+| `curved/-1/6/9/1` | 3 | 0.7712729498379 | 0.7712729490 | 0.7712729507 | 4.24e-05 | 17,895 | 4.0e8 budget | 1.4 s | 13 s |  |
+| `curved/-1/6/10/1` | 2 | 0.6964320630099 | 0.6964320623 | 0.6964320638 | 2.99e-05 | 30,715 | 4.0e8 budget | 1.8 s | 25 s |  |
+| `curved/-1/8/6/1` | 2 | 2.028031161660 | 2.0280311596 | 2.0280311637 | 1.98e-05 | 48,285 | 4.0e8 budget | 2.0 s | 33 s |  |
+| `curved/-1/8/10/1` | 2 | 0.9409409089838 | 0.9409409080 | 0.9409409100 | 2.48e-05 | 38,405 | 4.0e8 budget | 2.5 s | 26 s |  |
+| `curved/-1/8/12/1` | 4 | 0.7449618383111 | 0.7449618375 | 0.7449618391 | 3.63e-05 | 22,007 | 4.0e8 budget | 2.2 s | 15 s |  |
+| `curved/-1/10/6/1` | 2 | 3.739075941277 | 3.7390759375 | 3.7390759451 | 9.76e-06 | 126,043 | 4.0e8 budget | 4.5 s | 87 s |  |
+| `curved/-1/12/9/1` | 3 | 1.811257641488 | 1.8112576396 | 1.8112576433 | 2.23e-05 | 35,691 | 4.0e8 budget | 3.0 s | 24 s |  |
+| `curved/-1/12/10/1` | 2 | 1.549511163343 | 1.5495111617 | 1.5495111649 | 1.66e-05 | 54,227 | 4.0e8 budget | 3.6 s | 42 s |  |
+| `curved/1/4/6/1` | 2 | 0.7333986134323 | 0.7333986126 | 0.7333986142 | 4.72e-04 | 1,689 | 4.0e8 budget | 0.6 s | 1 s |  |
+| `curved/1/4/10/1` | 2 | 0.4308507151263 | 0.4308507146 | 0.4308507156 | 7.78e-04 | 873 | 2.0e8 proved | 0.8 s | 1 s |  |
+| `curved/1/6/10/1` | 2 | 0.6037848697935 | 0.6037848691 | 0.6037848704 | 3.08e-03 | 507 | 3.2e7 proved | 0.9 s | 0 s |  |
+
+All 14 certificates are replayed by `v2/p1v2_check.py`. Status of the rows:
+
+- `curved/-1/6/9/1`, `-1/8/12/1` and `-1/12/9/1` ($K < 0$, $\gcd \ge 3$) are not covered by Theorem C. For them $s_{\mathrm{lo}} \le s^* \le s_C$ is a computer-assisted result: the concentric value is optimal to within about $10^{-9}$.
+- The seven $\gcd = 2$ rows at $K = -1$ (`-1/4/6`, `-1/4/10`, `-1/6/10`, `-1/8/6`, `-1/8/10`, `-1/10/6`, `-1/12/10`) are also new, with the same conclusion. For $K < 0$, $\gcd = 2$ concentric optimality is not general: `curved/-1/10/12/1` is off-centre (Section 8).
+- The three $K = 1$ rows are rigorous evidence for Conjecture E: $s^*$ is within about $10^{-9}$ of $s_C$, but not proved equal to it (Remark 2).
+- `curved/-1/3/9/1` is Theorem A ($3 \mid 9$) and serves as a cross-check.
+
+[CALC] The method does not depend on $10^{-9}$. At $10^{-11}$ and $10^{-12}$, the hardest case, `curved/-1/10/6/1`, needs $1.4 \cdot 10^6$ and $3.2 \cdot 10^6$ boxes ($r_0 = 9.8 \cdot 10^{-7}$ and $3.1 \cdot 10^{-7}$). Without certificates these are not claimed.
+
+[CALC] Before the proofs, a multistart search was run for each of the 12 cases that failed on 2026-12-06: 3,000 Nelder–Mead runs, half started anywhere in the reduced pose box and half with $\rho < 0.05$. In every case the best pose was concentric ($\rho < 10^{-15}$, side equal to $s_C$ to $3 \cdot 10^{-15}$). The best local optimum with $\rho > 10^{-3}$ was $0.2\%$ to $4.3\%$ above $s_C$ for $\gcd = 2$. None was found for $\gcd \ge 3$ or for `curved/1/4/6/1`. (`v2/multistart.py`, `v2/multistart.jsonl`; not part of any proof. Table 9.2 does not rely on it, because the lower bound is proved directly.)
 
 ## 10. Site problems settled
 
@@ -501,8 +658,8 @@ Cross-check [CALC]: the 23 site records in the categories `lemmaB`, `thmA_disk` 
 
 ## 11. Remarks outside the proofs
 
-- [CALC] Concentric optima are degenerate for branch-and-bound. Several constraints are active at once, and the search for $\gcd \ge 2$ cases takes far more boxes than for coprime cases of similar size. This is why some $\gcd \ge 2$ cases are listed as "to follow".
-- For the four certified cases neither bound depends on `p1_search.py`: `p1_check.py` replays the lower bound leaf by leaf and re-certifies the upper pose. For the other cases of Table 9.1 the lower bound rests on `p1_search.py` and `fiv.py`, and the upper bound on the site's certifier as called by `p1_search.py`.
+- [CALC] Concentric optima are degenerate for a branch-and-bound that tests one constraint at a time. Several constraints are active at once, and the search for $\gcd \ge 2$ cases takes far more boxes than for coprime cases of similar size; in v1 this left 14 cases "to follow". Lemma L removes the degenerate neighbourhood (Section 9.2); the remaining region needs $5 \cdot 10^2$ to $1.3 \cdot 10^5$ boxes instead of more than $4 \cdot 10^8$.
+- For the four certified cases neither bound depends on `p1_search.py`: `p1_check.py` replays the lower bound leaf by leaf and re-certifies the upper pose. For the other cases of Table 9.1 the lower bound rests on `p1_search.py` and `fiv.py`, and the upper bound on the site's certifier as called by `p1_search.py`. For the cases of Table 9.2 the disc, the leaves, the upper pose and $s_C < s_{\mathrm{hi}}$ are all re-verified by `v2/p1v2_check.py`.
 
 ## 12. References
 
@@ -523,11 +680,29 @@ sh run_case.sh N M K                            # the same, writing rerun/N_M_K.
 python3 make_tables.py                          # rebuilds Table 9.1 and the id lists of this page
 ```
 
-`p1_check.py` prints one line per certificate and raises an error on any gap. The machine checks repeat the computations described in Sections 9 and 10; the proofs of Theorems A and C and Lemma B do not depend on them.
+Section 9.2 (v2). The scripts are in `v2/` and import `../p1_check.py` and `../p1_search.py`; they need the same `POLYPACK_CURVED` setup. Run them from `v2/` (the paths in `certs/SHA256SUMS` are relative to it):
+
+```sh
+cd v2
+shasum -a 256 -c certs/SHA256SUMS               # certificate integrity
+python3 p1v2_check.py certs/*.gz                # Table 9.2: replays all 14 certificates (output as in check.log)
+python3 selftest.py                             # tampered certificates are rejected; Lemma L float check
+sh run_all.sh                                   # re-runs the 14 searches and rewrites results/ and certs/ (PYTHON=python3 by default)
+python3 make_results.py                         # rebuilds Table 9.2 (results.md) from results/, rerun2/ and check.log
+```
+
+`make_tables.py` is the v1 script: it rewrites the "Additional cases" paragraph of Section 9.1 to its v1 wording, which lists the 14 cases of Table 9.2 as "to follow".
+
+`p1_check.py` and `v2/p1v2_check.py` print one line per certificate and raise an error on any gap. The machine checks repeat the computations described in Sections 9 and 10; the proofs of Theorems A and C and Lemma B do not depend on them.
 
 ## 14. Changelog
 
-- **2026-12-05.** First version, revised after two independent AI reviews:
+- **v2 (2026-12-06).** Section 9.2 (new), revised after two independent AI reviews (mathematics and code):
+  - Lemma L: a closed-form local bound at the concentric pose for $\gcd(N, M) \ge 2$. Averaging the constraints of one pose over the orbits of the rotation by $2\pi/d$ removes every first-order term in the centre offset $r$ and gives $\mathrm{tn}_K(h) \ge \Lambda_d(r)\mathrm{tn}_K(h_C)$; for $d \ge 3$ this is the averaging of Section 7 made quantitative, and for $K > 0$ it re-proves Theorem C. Corollary L′ excludes a disc $\rho \le r_0$ ($r_0 \approx 10^{-5}$ to $3 \cdot 10^{-3}$).
+  - Proposition D′ and Table 9.2: the 14 cases listed as "to follow" in v1 are proved, $s_{\mathrm{lo}} \le s^* \le s_C < s_{\mathrm{hi}}$ with $s_{\mathrm{hi}}/s_{\mathrm{lo}} - 1 < 2.1 \cdot 10^{-9}$: the concentric value is optimal to within about $10^{-9}$, not exactly. Twelve had stopped unproved at $4 \cdot 10^8$ boxes; now each needs at most $1.3 \cdot 10^5$ boxes and 5 s of search. New $K < 0$, $\gcd \ge 3$ results outside Theorem C: `curved/-1/6/9/1`, `-1/8/12/1`, `-1/12/9/1`. The three $K = 1$ cases are added to the evidence for Conjecture E (Section 8). The four cases whose feasibility is undecided are unchanged.
+  - New checker `v2/p1v2_check.py`: re-verifies the disc inequality independently of the search code, replays the leaves, re-certifies the upper pose, and checks $s_C < s_{\mathrm{hi}}$ in interval arithmetic; it validates $N, M$ and the pair indices and reports any exception as a failed certificate. `v2/selftest.py` tampers with a certificate in eleven ways and checks that each is rejected.
+  - Changes from review: the draft's claim of exact concentric optimality was reduced to $s_{\mathrm{lo}} \le s^* \le s_C$ (with $s^* \le s_C$ from Proposition C₀ alone, not from the certified pose, which is concentric only up to rounding); displayed bounds are rounded outward; the count of $\gcd = 2$, $K = -1$ rows (seven), the explanation of $r_0$ (a margin in $\mathrm{tn}_K$ of the apothem, with the $K > 0$, $d = 2$ formula), the hypotheses of Lemma L, the notation ($c_r$ for $\mathrm{cs}_K(r)$, $r = \rho$), the trusted base (integer powers) and the check times (from `v2/check.log`) were corrected.
+- **v1 (2026-12-05).** First version, revised after two independent AI reviews:
   - Conjecture E (concentric optimality for every $K$ and $\gcd \ge 2$) was false: `curved/-1/10/12/1` has a proven off-centre optimum below $s_C$. Restricted to $K > 0$, $\gcd = 2$; Section 8 rewritten.
   - The 1744 unsettled problems were called "feasible"; Lemma B only fails to exclude them. Relabelled "not settled".
   - The claim that every coprime optimum is off-centre is now limited to computed cases and labelled [CALC].

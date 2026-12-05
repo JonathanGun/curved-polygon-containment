@@ -1,0 +1,1 @@
+{"N": 4, "M": 10, "K": 1, "s": 0.43085071512627016, "s_lower": 0.43085071469541947, "s_upper": 0.4308507155571209, "pose_xytheta": [0.0, -0.0, 0.7853981633974483], "lower_proved": true, "upper_certified": true, "boxes": 201459881, "boxes_final": 201459881, "leaves": null, "secs": 1963.7, "rho": 0.0}

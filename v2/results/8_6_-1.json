@@ -1,0 +1,1 @@
+{"id": "curved/-1/8/6/1", "N": 8, "M": 6, "K": -1, "gcd": 2, "tol": 1e-09, "s": 2.02803116166038, "s_lower": 2.028031159632349, "s_upper": 2.0280311636884116, "r0": 1.9772258501418987e-05, "local_ok": true, "upper_certified": true, "lower_proved": true, "boxes": 48285, "leaves": 24143, "witness": null, "secs": 2.0, "secs_local": 0.48}
