@@ -1,0 +1,5 @@
+certs/cert_3_5_m1.gz: N=3 M=5 K=-1: certificate valid: no fit at s_lo=0.8430234931612706, fit at s_hi=0.8430234948473175; 774 leaves, 1547 nodes, 2s
+certs/cert_3_4_m1.gz: N=3 M=4 K=-1: certificate valid: no fit at s_lo=0.9999999990000786, fit at s_hi=1.0000000010000787; 1455 leaves, 2909 nodes, 3s
+certs/cert_3_8_m1.gz: N=3 M=8 K=-1: certificate valid: no fit at s_lo=0.48955477059745217, fit at s_hi=0.4895547715765617; 1554 leaves, 3107 nodes, 3s
+certs/cert_3_6_m1.gz: N=3 M=6 K=-1: certificate valid: no fit at s_lo=0.592982855566034, fit at s_hi=0.5929828567519998; 418729 leaves, 837457 nodes, 810s
+ALLDONE
