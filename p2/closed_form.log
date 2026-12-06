@@ -1,0 +1,20 @@
+beyond       20
+exact_disk   394
+exact_poly   80
+lower        3466
+no_piece     940
+curved/-1/3/0/2        exact_disk  record 1.668050458078136      bound 1.6680504579626613   record/bound - 1 = 6.92e-11
+curved/-1/3/3/2        lower       record 3.594699691969653      bound 1.479338014441139    record/bound - 1 = 1.43
+curved/-1/3/4/2        exact_poly  record 1.2400695823565315     bound 1.2400695822720617   record/bound - 1 = 6.81e-11
+curved/-1/3/5/2        lower       record 1.0985727579370705     bound 1.0493326196301974   record/bound - 1 = 0.0469
+curved/-1/3/6/2        exact_poly  record 0.9031281507692265     bound 0.90312815068387643  record/bound - 1 = 9.45e-11
+curved/-1/3/8/2        exact_poly  record 0.7005432080166399     bound 0.70054320795375089  record/bound - 1 = 8.98e-11
+curved/-1/5/0/2        exact_disk  record 2.796638798522686      bound 2.7966387984072063   record/bound - 1 = 4.13e-11
+curved/-1/5/6/2        lower       record 2.2395962752245775     bound 1.6916451565061123   record/bound - 1 = 0.324
+curved/-1/5/8/2        exact_poly  record 1.3498771782075052     bound 1.3498771781212479   record/bound - 1 = 6.39e-11
+curved/1/3/0/2         exact_disk  record 1.8151177494973427     bound 1.815117749371754    record/bound - 1 = 6.92e-11
+curved/1/3/3/2         lower       record 1.7284925548937564     bound 1.502165929898686    record/bound - 1 = 0.151
+curved/1/3/4/2         exact_poly  record 1.1820257514554937     bound 1.1820257513823403   record/bound - 1 = 6.19e-11
+curved/1/3/5/2         lower       record 1.0038789368917824     bound 0.96315229305189111  record/bound - 1 = 0.0423
+curved/1/3/6/2         exact_poly  record 0.809962613487697      bound 0.80996261344395644  record/bound - 1 = 5.4e-11
+curved/1/3/8/2         exact_poly  record 0.6126478918325786     bound 0.61264789180088411  record/bound - 1 = 5.17e-11

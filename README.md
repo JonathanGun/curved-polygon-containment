@@ -17,6 +17,29 @@ Together these settle 167 site problems the current bounds leave open (69 by The
 - All 14 come with certificates (`v2/certs/`) and a new independent checker (`v2/p1v2_check.py`), which also checks s_C < s_hi in interval arithmetic. `v2/selftest.py` checks that tampered certificates are rejected.
 - The v1 code, certificates and data are unchanged; the v2 code and data are in `v2/`. The changelog at the end of proof.md lists every change.
 
+## New in v3 (2026-12-06): two pieces
+
+[p2/proof-p2.md](p2/proof-p2.md) treats the two-piece problems `curved/K/N/M/2` with N odd:
+
+- **Theorem 1** (by hand): a container holding two unit N-gons (N odd) has circumradius at least h_N = R_N + rho_N, the distance from a vertex to the opposite side. This holds for any number of pieces P >= 2.
+- **Theorem 2** (by hand): for two pieces the bound is attained by two pieces glued along a side centred at the base point: always in a disk, and in an even-sided container exactly when that glued pair fits. In every odd-sided container the optimum is strictly larger.
+- With a computer-assisted classification (Proposition 4, 256-bit intervals) this gives the **exact optimum of 474 site problems** (394 disk, 80 polygon containers; `p2/p2_cases.csv`). On 2026-12-06 the site had records for 10 of them, each within 1e-10 of the exact value.
+- **`curved/-1/3/5/2`** (Proposition 3): proved to within 1.001e-9 by an interval branch-and-bound, with certificates (`p2/certs/`), an independent checker (`p2/p2_check.py`) and a tamper self-test (`p2/selftest.py`, 27 tampered certificates rejected).
+
+Status of v3: checked by two independent AI reviews (mathematics, code), all findings fixed; not yet reviewed by a human mathematician.
+
+### v3 checks
+
+Same setup as above (`POLYPACK_CURVED`, `POLYPACK_RECORDS`, mpmath, numpy). Run from `p2/`:
+
+```sh
+cd p2
+shasum -a 256 -c SHA256SUMS
+python3 p2_check.py certs/*.npz                       # about 20 minutes for curved/-1/3/5/2, 1 minute for the cross-check (see check.log)
+python3 closed_form.py --records "$POLYPACK_RECORDS"  # Proposition 4 and the record comparison (see closed_form.log)
+python3 selftest.py                                   # about 5 minutes (see selftest.log)
+```
+
 Status: v1 and the v2 additions were each checked by two independent AI reviewers; not yet reviewed by a human mathematician.
 
 ## Running the checks

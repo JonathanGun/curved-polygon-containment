@@ -1,0 +1,156 @@
+  level 1: 1 nodes, 0 leaves, resolved 0.000000000, 1 total, 0s
+  level 2: 2 nodes, 0 leaves, resolved 0.000000000, 3 total, 0s
+  level 3: 4 nodes, 0 leaves, resolved 0.000000000, 7 total, 0s
+  level 4: 8 nodes, 0 leaves, resolved 0.000000000, 15 total, 0s
+  level 5: 16 nodes, 0 leaves, resolved 0.000000000, 31 total, 0s
+  level 6: 32 nodes, 0 leaves, resolved 0.000000000, 63 total, 0s
+  level 7: 64 nodes, 0 leaves, resolved 0.000000000, 127 total, 0s
+  level 8: 128 nodes, 0 leaves, resolved 0.000000000, 255 total, 0s
+  level 9: 256 nodes, 32 leaves, resolved 0.125000000, 511 total, 0s
+  level 10: 448 nodes, 0 leaves, resolved 0.125000000, 959 total, 0s
+  level 11: 896 nodes, 0 leaves, resolved 0.125000000, 1855 total, 0s
+  level 12: 1792 nodes, 64 leaves, resolved 0.156250000, 3647 total, 0s
+  level 13: 3456 nodes, 0 leaves, resolved 0.156250000, 7103 total, 1s
+  level 14: 6912 nodes, 1024 leaves, resolved 0.281250000, 14015 total, 1s
+  level 15: 11776 nodes, 138 leaves, resolved 0.289672852, 25791 total, 1s
+  level 16: 23276 nodes, 5060 leaves, resolved 0.444091797, 49067 total, 2s
+  level 17: 36432 nodes, 1296 leaves, resolved 0.463867188, 85499 total, 2s
+  level 18: 70272 nodes, 16104 leaves, resolved 0.586730957, 155771 total, 4s
+  level 19: 108336 nodes, 14763 leaves, resolved 0.643047333, 264107 total, 7s
+  level 20: 187146 nodes, 85986 leaves, resolved 0.807052612, 451253 total, 11s
+  level 21: 202320 nodes, 46913 leaves, resolved 0.851792336, 653573 total, 16s
+  level 22: 310814 nodes, 155089 leaves, resolved 0.925744534, 964387 total, 24s
+  level 23: 311450 nodes, 54915 leaves, resolved 0.938837290, 1275837 total, 31s
+  level 24: 513070 nodes, 364577 leaves, resolved 0.982298255, 1788907 total, 44s
+  level 25: 296986 nodes, 107749 leaves, resolved 0.988720596, 2085893 total, 51s
+  level 26: 378474 nodes, 248169 leaves, resolved 0.996116608, 2464367 total, 60s
+  level 27: 260610 nodes, 130681 leaves, resolved 0.998063907, 2724977 total, 66s
+  level 28: 259858 nodes, 123781 leaves, resolved 0.998986147, 2984835 total, 72s
+  level 29: 272154 nodes, 106207 leaves, resolved 0.999381799, 3256989 total, 79s
+  level 30: 331894 nodes, 237022 leaves, resolved 0.999823287, 3588883 total, 87s
+  level 31: 189744 nodes, 157240 leaves, resolved 0.999969728, 3778627 total, 91s
+  level 32: 65008 nodes, 45865 leaves, resolved 0.999991086, 3843635 total, 93s
+  level 33: 38286 nodes, 25136 leaves, resolved 0.999996938, 3881921 total, 94s
+  level 34: 26300 nodes, 13423 leaves, resolved 0.999998501, 3908221 total, 95s
+  level 35: 25754 nodes, 13587 leaves, resolved 0.999999292, 3933975 total, 95s
+  level 36: 24334 nodes, 18649 leaves, resolved 0.999999835, 3958309 total, 96s
+  level 37: 11370 nodes, 9944 leaves, resolved 0.999999979, 3969679 total, 96s
+  level 38: 2852 nodes, 2145 leaves, resolved 0.999999995, 3972531 total, 96s
+  level 39: 1414 nodes, 1073 leaves, resolved 0.999999999, 3973945 total, 96s
+  level 40: 682 nodes, 416 leaves, resolved 1.000000000, 3974627 total, 96s
+  level 41: 532 nodes, 399 leaves, resolved 1.000000000, 3975159 total, 96s
+  level 42: 266 nodes, 245 leaves, resolved 1.000000000, 3975425 total, 96s
+  level 43: 42 nodes, 42 leaves, resolved 1.000000000, 3975467 total, 96s
+<tmp>/good.npz: curved/-1/3/5/2: certificate valid: no packing at s_lo=1.0656155751989584 (1987734 leaves, 0 extra sub-boxes), site-certified packing at s_hi=1.0985727579370705; s_hi/s_lo - 1 <= 3.093e-02; 40s; site library rigorous.py sha256 5a8368a2be62bd2f, certify.py sha256 d96b49e88c4e4e38
+ok   honest certificate accepted
+ok   rejected every wall leaf given the other piece: a leaf with code 8 does not close (box lo=[0.42277483576128283, 0.31415926535897964, 1.374446785945536, 0.6341622536419242, 0.0, 0.5235987755982994])
+ok   rejected a wall code out of range: level 42: leaf code out of range
+ok   rejected an overlap leaf relabelled as code 0: a leaf with code 0 does not close (box lo=[0.29065769958588195, 0.3534291735288521, 3.939262663290331, 0.3699279812911225, 4.896466674930972, 0.8672104720846834])
+ok   rejected one leaf code dropped: level 42: missing leaf codes
+ok   rejected one leaf code added: unused leaf codes
+ok   rejected one split bit cleared: a leaf with code 1 does not close (box lo=[0.0, 0.0, 3.1415926535897967, 0.0, 0.0, 0.0])
+ok   rejected a padding bit set: split bits
+ok   rejected level sizes altered (total kept): level 3: size mismatch
+ok   rejected the last level dropped: tree continues past the last level
+ok   rejected s_lo above s_hi (root box enlarged to match): need s_lo < s_hi
+ok   rejected s_lo raised by 2% (root box enlarged, tree kept): a leaf with code 1 does not close (box lo=[0.3228855814618854, 0.0, 1.963495408493623, 0.6457711629237708, 0.5890486225480869, 1.3089969389957483])
+ok   rejected s_lo raised by 2% (root box kept): rho range below R_c(s_lo)
+ok   rejected s_lo negative: s_lo
+ok   rejected rho_A range shrunk: rho range below R_c(s_lo)
+ok   rejected rho_A range negative: root upper corner
+ok   rejected psi_A range shrunk: psi_A range
+ok   rejected theta_A range shrunk: theta_A / psi_B range
+ok   rejected psi_B range shrunk: theta_A / psi_B range
+ok   rejected theta_B range shrunk: theta_B range
+ok   rejected root lower corner moved: root lower corner is not 0
+ok   rejected a root end not finite: root upper corner
+ok   rejected M changed to 7 (root box adjusted): a leaf with code 1 does not close (box lo=[0.8028419537454756, 0.0, 0.0, 0.0, 0.0, 0.0])
+ok   rejected K changed to +1 (root box adjusted): upper: site certifier refuses the configuration (pieces 0,1 not certainly disjoint)
+ok   rejected N changed to 4: header: case
+ok   rejected upper pose: piece 1 moved: upper: site certifier refuses the configuration (piece 1 not certainly inside wall)
+ok   rejected upper size shrunk: upper: site certifier refuses the configuration (piece 0 not certainly inside wall)
+  level 1: 1 nodes, 0 leaves, resolved 0.000000000, 1 total, 0s
+  level 2: 2 nodes, 0 leaves, resolved 0.000000000, 3 total, 0s
+  level 3: 4 nodes, 0 leaves, resolved 0.000000000, 7 total, 0s
+  level 4: 8 nodes, 0 leaves, resolved 0.000000000, 15 total, 0s
+  level 5: 16 nodes, 0 leaves, resolved 0.000000000, 31 total, 0s
+  level 6: 32 nodes, 0 leaves, resolved 0.000000000, 63 total, 0s
+  level 7: 64 nodes, 0 leaves, resolved 0.000000000, 127 total, 0s
+  level 8: 128 nodes, 0 leaves, resolved 0.000000000, 255 total, 0s
+  level 9: 256 nodes, 32 leaves, resolved 0.125000000, 511 total, 0s
+  level 10: 448 nodes, 0 leaves, resolved 0.125000000, 959 total, 0s
+  level 11: 896 nodes, 0 leaves, resolved 0.125000000, 1855 total, 0s
+  level 12: 1792 nodes, 0 leaves, resolved 0.125000000, 3647 total, 0s
+  level 13: 3584 nodes, 320 leaves, resolved 0.203125000, 7231 total, 0s
+  level 14: 6528 nodes, 0 leaves, resolved 0.203125000, 13759 total, 1s
+  level 15: 13056 nodes, 3456 leaves, resolved 0.414062500, 26815 total, 1s
+  level 16: 19200 nodes, 975 leaves, resolved 0.443817139, 46015 total, 1s
+  level 17: 36450 nodes, 4275 leaves, resolved 0.509048462, 82465 total, 2s
+  level 18: 64350 nodes, 15444 leaves, resolved 0.626876831, 146815 total, 4s
+  level 19: 97812 nodes, 40326 leaves, resolved 0.780708313, 244627 total, 6s
+  level 20: 114972 nodes, 29212 leaves, resolved 0.836425781, 359599 total, 9s
+  level 21: 171520 nodes, 106892 leaves, resolved 0.938365936, 531119 total, 13s
+  level 22: 129256 nodes, 64020 leaves, resolved 0.968893051, 660375 total, 16s
+  level 23: 130472 nodes, 32627 leaves, resolved 0.976671934, 790847 total, 19s
+  level 24: 195690 nodes, 105538 leaves, resolved 0.989253044, 986537 total, 23s
+  level 25: 180304 nodes, 120592 leaves, resolved 0.996440887, 1166841 total, 28s
+  level 26: 119424 nodes, 47374 leaves, resolved 0.997852743, 1286265 total, 30s
+  level 27: 144100 nodes, 83689 leaves, resolved 0.999099806, 1430365 total, 34s
+  level 28: 120822 nodes, 80594 leaves, resolved 0.999700278, 1551187 total, 36s
+  level 29: 80456 nodes, 30627 leaves, resolved 0.999814373, 1631643 total, 38s
+  level 30: 99658 nodes, 64122 leaves, resolved 0.999933809, 1731301 total, 41s
+  level 31: 71072 nodes, 38928 leaves, resolved 0.999970064, 1802373 total, 42s
+  level 32: 64288 nodes, 44181 leaves, resolved 0.999990637, 1866661 total, 44s
+  level 33: 40214 nodes, 24565 leaves, resolved 0.999996356, 1906875 total, 45s
+  level 34: 31298 nodes, 19673 leaves, resolved 0.999998647, 1938173 total, 45s
+  level 35: 23250 nodes, 9002 leaves, resolved 0.999999171, 1961423 total, 46s
+  level 36: 28496 nodes, 12372 leaves, resolved 0.999999531, 1989919 total, 47s
+  level 37: 32248 nodes, 19855 leaves, resolved 0.999999820, 2022167 total, 47s
+  level 38: 24786 nodes, 17938 leaves, resolved 0.999999950, 2046953 total, 48s
+  level 39: 13696 nodes, 7673 leaves, resolved 0.999999978, 2060649 total, 48s
+  level 40: 12046 nodes, 6471 leaves, resolved 0.999999990, 2072695 total, 48s
+  level 41: 11150 nodes, 4935 leaves, resolved 0.999999994, 2083845 total, 49s
+  level 42: 12430 nodes, 4627 leaves, resolved 0.999999996, 2096275 total, 49s
+  level 43: 15606 nodes, 9904 leaves, resolved 0.999999999, 2111881 total, 49s
+  level 44: 11404 nodes, 6226 leaves, resolved 0.999999999, 2123285 total, 50s
+  level 45: 10356 nodes, 6238 leaves, resolved 1.000000000, 2133641 total, 50s
+  level 46: 8236 nodes, 4069 leaves, resolved 1.000000000, 2141877 total, 50s
+  level 47: 8334 nodes, 3931 leaves, resolved 1.000000000, 2150211 total, 50s
+  level 48: 8806 nodes, 2793 leaves, resolved 1.000000000, 2159017 total, 51s
+  level 49: 12026 nodes, 6371 leaves, resolved 1.000000000, 2171043 total, 51s
+  level 50: 11310 nodes, 5291 leaves, resolved 1.000000000, 2182353 total, 51s
+  level 51: 12038 nodes, 7740 leaves, resolved 1.000000000, 2194391 total, 51s
+  level 52: 8596 nodes, 4404 leaves, resolved 1.000000000, 2202987 total, 52s
+  level 53: 8384 nodes, 4024 leaves, resolved 1.000000000, 2211371 total, 52s
+  level 54: 8720 nodes, 3976 leaves, resolved 1.000000000, 2220091 total, 52s
+  level 55: 9488 nodes, 3489 leaves, resolved 1.000000000, 2229579 total, 52s
+  level 56: 11998 nodes, 4850 leaves, resolved 1.000000000, 2241577 total, 53s
+  level 57: 14296 nodes, 9004 leaves, resolved 1.000000000, 2255873 total, 53s
+  level 58: 10584 nodes, 5321 leaves, resolved 1.000000000, 2266457 total, 53s
+  level 59: 10526 nodes, 5175 leaves, resolved 1.000000000, 2276983 total, 53s
+  level 60: 10702 nodes, 3643 leaves, resolved 1.000000000, 2287685 total, 54s
+  level 61: 14118 nodes, 6722 leaves, resolved 1.000000000, 2301803 total, 54s
+  level 62: 14792 nodes, 5312 leaves, resolved 1.000000000, 2316595 total, 54s
+  level 63: 18960 nodes, 12368 leaves, resolved 1.000000000, 2335555 total, 55s
+  level 64: 13184 nodes, 6303 leaves, resolved 1.000000000, 2348739 total, 55s
+  level 65: 13762 nodes, 6634 leaves, resolved 1.000000000, 2362501 total, 55s
+  level 66: 14256 nodes, 5747 leaves, resolved 1.000000000, 2376757 total, 56s
+  level 67: 17018 nodes, 5424 leaves, resolved 1.000000000, 2393775 total, 56s
+  level 68: 23188 nodes, 8599 leaves, resolved 1.000000000, 2416963 total, 57s
+  level 69: 29178 nodes, 19090 leaves, resolved 1.000000000, 2446141 total, 57s
+  level 70: 20176 nodes, 9388 leaves, resolved 1.000000000, 2466317 total, 58s
+  level 71: 21576 nodes, 10000 leaves, resolved 1.000000000, 2487893 total, 58s
+  level 72: 23152 nodes, 8874 leaves, resolved 1.000000000, 2511045 total, 59s
+  level 73: 28556 nodes, 8972 leaves, resolved 1.000000000, 2539601 total, 60s
+  level 74: 39168 nodes, 11702 leaves, resolved 1.000000000, 2578769 total, 60s
+  level 75: 54932 nodes, 33225 leaves, resolved 1.000000000, 2633701 total, 62s
+  level 76: 43414 nodes, 23438 leaves, resolved 1.000000000, 2677115 total, 63s
+  level 77: 39952 nodes, 17543 leaves, resolved 1.000000000, 2717067 total, 64s
+  level 78: 44818 nodes, 14502 leaves, resolved 1.000000000, 2761885 total, 65s
+  level 79: 60632 nodes, 21653 leaves, resolved 1.000000000, 2822517 total, 66s
+  level 80: 77958 nodes, 25281 leaves, resolved 1.000000000, 2900475 total, 68s
+  level 81: 105354 nodes, 55303 leaves, resolved 1.000000000, 3005829 total, 70s
+ok   search does not prove curved/-1/3/4/2 above s* (stopped after 3005829 boxes, open box near rho_A=0.2637)
+ok   Lemma W float check K=-1: min over outside points of (farthest vertex - a) = 4.49e-04
+ok   Lemma W float check K=1: min over outside points of (farthest vertex - a) = 5.41e-04
+selftest passed
