@@ -35,12 +35,25 @@ Same setup as above (`POLYPACK_CURVED`, `POLYPACK_RECORDS`, mpmath, numpy). Run 
 ```sh
 cd p2
 shasum -a 256 -c SHA256SUMS
-python3 p2_check.py certs/*.npz                       # about 20 minutes for curved/-1/3/5/2, 1 minute for the cross-check (see check.log)
+python3 p2_check.py certs/*.npz                       # since v4: nine certificates, about 3.4 CPU-hours in all (see check.log)
 python3 closed_form.py --records "$POLYPACK_RECORDS"  # Proposition 4 and the record comparison (see closed_form.log)
 python3 selftest.py                                   # about 5 minutes (see selftest.log)
 ```
 
-Status: v1 and the v2 additions were each checked by two independent AI reviewers; not yet reviewed by a human mathematician.
+## New in v4 (2026-12-08): eight odd-sided two-piece cases bracketed
+
+![Two unit triangles in odd-sided containers, K = -1 (top) and K = +1 (bottom)](p2/odd-M.png)
+
+[p2/proof-p2.md](p2/proof-p2.md) version 2 extends Proposition 3 from `curved/-1/3/5/2` to the eight triangle cases `curved/±1/3/M/2` with M = 3, 5, 7, 9 (Table 6.1):
+
+- K = -1 (M = 3, 5, 7, 9): the optimum is determined to within a relative 1.001e-9.
+- K = 1 (M = 3, 5, 7, 9): within 1.001e-4. For M = 3, 5, gap 1e-6 did not finish in 3.5-3.9 hours; M = 7, 9 were not tried at 1e-6.
+- For M = 7, 9 the site had no record as of 2026-12-08. The upper bounds are configurations computed with the site's solver, certified with the site's certifier (`p2/upper/`), and posted on 2026-12-08 as the site's first records.
+- Seven new certificates in `p2/certs/`; checker, search and self-test code unchanged from v3. (v4 of this repo is version 2 of `p2/proof-p2.md`.)
+
+Status of v4: checked by two independent AI reviews; not yet reviewed by a human mathematician. Replaying every P=2 certificate takes about 3.4 CPU-hours on a shared machine (`p2/check.log`).
+
+Status of v1 and v2: v1 and the v2 additions were each checked by two independent AI reviewers; not yet reviewed by a human mathematician.
 
 ## Running the checks
 

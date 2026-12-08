@@ -1,13 +1,13 @@
 # Two regular polygons in a regular polygon of constant curvature
 
-**Version 1, 2026-12-06.**
+**Version 2, 2026-12-08** (version 1: 2026-12-06).
 
 **Abstract.** For the site's constant-curvature problems `curved/K/N/M/2` (two regular $N$-gons of side 1 with disjoint interiors inside the smallest regular $M$-gon or disk centred at the base point) with $N$ odd, we prove:
 
 - **Theorem 1.** If $h_N < \pi/(2\sqrt K)$ when $K > 0$, every container that holds two pieces has circumradius (for a disk, radius) at least $h_N = R_N + \rho_N$, the distance from a vertex of the piece to the opposite side. The proof is three lines once one notices that the base point lies outside the interior of one of the two pieces (Lemma W). The bound holds for every number of pieces $P \ge 2$.
 - **Theorem 2.** For two pieces the bound is attained by two pieces glued along a side whose midpoint is the base point, with their far vertices on the container's boundary: always in a disk container, and in a regular $M$-gon exactly when $M$ is even and the glued pair, far vertices at opposite corners, fits. Otherwise (every odd $M$, and even $M$ when the glued pair does not fit) the optimum is strictly larger. For triangles ($N = 3$) the glued pair fits for every site curvature when $M = 4, 8, 12$ (by hand), and when $M = 6, 10$ except for `curved/-6.519717439579256/3/6/2`.
 
-Together with a computer-assisted classification (Proposition 4: which site problems meet the hypothesis of Theorem 2(b), decided in 256-bit interval arithmetic), they give the exact optimum of 474 site problems (394 disk containers, 80 polygon containers; every id is in `p2_cases.csv`). The ten site records among them lie between $4 \cdot 10^{-11}$ and $10^{-10}$ (relative) above the exact values. For **`curved/-1/3/5/2`** a rigorous interval branch-and-bound proves $s_{\mathrm{lo}} \le s^* \le s_{\mathrm{hi}}$ with $s_{\mathrm{hi}}/s_{\mathrm{lo}} - 1 \le 1.001 \cdot 10^{-9}$, i.e. it determines $s^*$ within a relative $1.001 \cdot 10^{-9}$ (Proposition 3), with a certificate and an independent checker. The same method did not finish within one CPU-hour for `curved/1/3/3/2` and `curved/1/3/5/2` at gap $10^{-6}$; these and all other odd-$M$ cases remain open (Section 6).
+Together with a computer-assisted classification (Proposition 4: which site problems meet the hypothesis of Theorem 2(b), decided in 256-bit interval arithmetic), they give the exact optimum of 474 site problems (394 disk containers, 80 polygon containers; every id is in `p2_cases.csv`). The ten site records among them lie between $4 \cdot 10^{-11}$ and $10^{-10}$ (relative) above the exact values. For the eight triangle cases **`curved/±1/3/M/2` with $M \in \{3, 5, 7, 9\}$** a rigorous interval branch-and-bound proves $s_{\mathrm{lo}} \le s^* \le s_{\mathrm{hi}}$, i.e. it determines $s^*$ within a relative $s_{\mathrm{hi}}/s_{\mathrm{lo}} - 1$ of $1.001 \cdot 10^{-9}$ (`curved/-1/3/3/2`, `-1/3/5/2`, `-1/3/7/2`, `-1/3/9/2`) or $1.001 \cdot 10^{-4}$ (`curved/1/3/3/2`, `1/3/5/2`, `1/3/7/2`, `1/3/9/2`) (Proposition 3, Table 6.1), with certificates and an independent checker. For $M = 7, 9$ the site had no record as of 2026-12-08; the upper bounds are configurations we computed, certified with the site's certifier and posted as the site's first records. All other odd-$M$ cases remain open (Section 6).
 
 **Status.** Lemma W and Theorems 1 and 2 are proved by hand in this document. Proposition 4 is decided by a short interval-arithmetic script (`closed_form.py`, 256-bit intervals from the site's library); its triangle cases with $4 \mid M$ are also proved by hand (Theorem 2(b)). Proposition 3 is computer-assisted: the proof is the replay of the certificates by `p2_check.py`, which trusts correctly rounded IEEE binary64 $+, -, \times$, `float.fromhex`, the conversion of an exact rational to the nearest binary64 number, `numpy.nextafter`, and the site's interval library and certifier. Not reviewed by a human mathematician.
 
@@ -71,7 +71,7 @@ $$
 
 **Proposition 4 (computer-assisted classification).** Among the site problems `curved/K/N/M/2` with $N$ odd, $M \in \{4, 6, 8, 10, 12\}$, the unit $N$-gon existing, and $h_N < \pi/(2\sqrt K)$ if $K > 0$ (1970 problems), say the glued pair *fits strictly* when every vertex other than the two far vertices lies strictly inside every wall and each far vertex lies strictly inside every wall not through it. It fits strictly in exactly the 80 problems listed in `p2_cases.csv` as `exact_poly`, and in each of the other 1890 some vertex of it lies strictly outside a wall. The 80 include $N = 3$ with every $M \in \{4, 6, 8, 10, 12\}$ at every site $K$ except `curved/-6.519717439579256/3/6/2`. Every inequality is decided by `closed_form.py` in 256-bit interval arithmetic (Section 7). So Theorem 2(b) gives the exact optimum in the 80 problems, and Theorem 2(c) a strict lower bound in the other 1890.
 
-**Proposition 3 (computer-assisted, odd $M$).** For each case of Table 6.1, no two unit triangles with disjoint interiors lie in the regular $M$-gon of side $s_{\mathrm{lo}}$, and two such triangles lie in the one of side $s_{\mathrm{hi}}$ (the site's certified record). Hence $s_{\mathrm{lo}} \le s^* \le s_{\mathrm{hi}}$, with the relative gap stated in the table.
+**Proposition 3 (computer-assisted, odd $M$).** For each case of Table 6.1, no two unit triangles with disjoint interiors lie in the regular $M$-gon of side $s_{\mathrm{lo}}$, and two such triangles lie in the one of side $s_{\mathrm{hi}}$ (the site's certified record, or for $M = 7, 9$ our configuration in `upper/`, certified by the site's certifier). Hence $s_{\mathrm{lo}} \le s^* \le s_{\mathrm{hi}}$, with the relative gap stated in the table.
 
 ## 3. Facts about the model
 
@@ -135,8 +135,10 @@ For odd $M$ the bound of Theorem 1 is strict (Theorem 2(c)) but gives no quantit
 
 **Method.** For a case $(K, 3, M)$ with $K = \pm 1$ and $M$ odd:
 
-1. *Upper bound.* The site's certified record, read as exact binary64 numbers, is re-certified at its side $s_{\mathrm{hi}}$ by the site's own certifier (`python/curved/certify.py`, `certify_configuration`: 256-bit mpmath intervals, transcendental functions from series with remainders in `rigorous.py`, strict containment and strict separation).
-2. *Lower bound.* An interval branch-and-bound shows that no two unit triangles with disjoint interiors lie in the container of side $s_{\mathrm{lo}} = s_{\mathrm{hi}}(1 - \delta)$, $\delta \in \{10^{-5}, \dots, 10^{-9}\}$ (rounded to binary64; the gap is recomputed exactly from the binary64 values). By nesting (c), no container of side $\le s_{\mathrm{lo}}$ holds two triangles either, so $s_{\mathrm{lo}} \le s^* \le s_{\mathrm{hi}}$.
+1. *Upper bound.* The site's certified record (for $M = 7, 9$: our configuration in `upper/`, see below), read as exact binary64 numbers, is re-certified at its side $s_{\mathrm{hi}}$ by the site's own certifier (`python/curved/certify.py`, `certify_configuration`: 256-bit mpmath intervals, transcendental functions from series with remainders in `rigorous.py`, strict containment and strict separation).
+2. *Lower bound.* An interval branch-and-bound shows that no two unit triangles with disjoint interiors lie in the container of side $s_{\mathrm{lo}} = s_{\mathrm{hi}}(1 - \delta)$, $\delta \in \{10^{-4}, \dots, 10^{-9}\}$ (rounded to binary64; the gap is recomputed exactly from the binary64 values). By nesting (c), no container of side $\le s_{\mathrm{lo}}$ holds two triangles either, so $s_{\mathrm{lo}} \le s^* \le s_{\mathrm{hi}}$.
+
+*Hypotheses for $K = 1$.* Lemma W needs $h_3 = a < \pi/2$: here $a = \arccos(\cos 1/\cos\tfrac12) \approx 0.9066$. Facts (d) and (f) need the container in the open hemisphere, $s < 2\pi/M$: the checker's test $\mathrm{sn}_K(\rho_{\max}) > \mathrm{sn}_K(s_{\mathrm{lo}}/2)/\sin(\pi/M)$ with $\mathrm{sn}_K \le 1$ gives $\sin(s_{\mathrm{lo}}/2) < \sin(\pi/M)$, hence $s_{\mathrm{lo}} < 2\pi/M$.
 
 **Reduction of the configuration space.** Let $T_1, T_2$ be unit triangles with disjoint interiors in the container $C$ of side $s$.
 
@@ -176,16 +178,25 @@ A box that is not a leaf is bisected in the coordinate with the largest weighted
 - checks every leaf with its stated test in its own arithmetic; a leaf that fails is bisected up to four more levels and every part must pass the same test;
 - raises an exception on any failure (no `assert`).
 
-**Table 6.1.** Proposition 3. $s_{\mathrm{hi}}$ is the site record (re-certified); $s_{\mathrm{lo}} = s_{\mathrm{hi}}(1 - \delta)$ rounded to binary64 (except in the cross-check row); gap $= s_{\mathrm{hi}}/s_{\mathrm{lo}} - 1$ (exact, rounded up); nodes and leaves of the tree; search time on one core at `nice -n 15` (shared machine); replay time of `p2_check.py`.
+**Table 6.1.** Proposition 3. $s_{\mathrm{hi}}$ is the site record, or for $M = 7, 9$ the configuration in `upper/` (re-certified in both cases); $s_{\mathrm{lo}} = s_{\mathrm{hi}}(1 - \delta)$ rounded to binary64 (one ulp above that for `curved/-1/3/7/2`; except in the cross-check row); gap $= s_{\mathrm{hi}}/s_{\mathrm{lo}} - 1$ (exact, rounded up); nodes and leaves of the tree; search time on one core at `nice -n 15` (shared machine); replay time of `p2_check.py` (from `check.log`: all nine replayed together, four at a time, on the same shared machine).
 
 | Case | $s_{\mathrm{lo}}$ | $s_{\mathrm{hi}}$ | gap $\le$ | nodes | leaves | search | replay | certificate |
 |---|---|---|---|---:|---:|---:|---:|---|
-| `curved/-1/3/5/2` | 1.0985727568384978 | 1.0985727579370705 | $1.001 \cdot 10^{-9}$ | 114,353,661 | 57,176,831 | 2703 s | 1224 s | `certs/curved_-1_3_5_2.npz` |
-| `curved/-1/3/4/2` (cross-check, exact value known; here $s_{\mathrm{lo}} = s^*(1 - 10^{-6})$ with $s^*$ the exact value of Theorem 2) | 1.2400683422024794 | 1.2400695823565315 | $1.001 \cdot 10^{-6}$ | 6,141,125 | 3,070,563 | 143 s | 59 s | `certs/curved_-1_3_4_2.npz` |
+| `curved/-1/3/3/2` | 3.5946996883749534 | 3.594699691969653 | $1.000 \cdot 10^{-9}$ | 35,523,651 | 17,761,826 | 810 s | 418 s | `certs/curved_-1_3_3_2.npz` |
+| `curved/-1/3/5/2` | 1.0985727568384978 | 1.0985727579370705 | $1.001 \cdot 10^{-9}$ | 114,353,661 | 57,176,831 | 2703 s | 1631 s | `certs/curved_-1_3_5_2.npz` |
+| `curved/-1/3/7/2` | 0.8091995464999175 | 0.809199547309117 | $1.000 \cdot 10^{-9}$ | 174,531,821 | 87,265,911 | 4588 s | 2488 s | `certs/curved_-1_3_7_2.npz` |
+| `curved/-1/3/9/2` | 0.6379694520082885 | 0.6379694526462579 | $1.001 \cdot 10^{-9}$ | 204,024,891 | 102,012,446 | 6576 s | 2941 s | `certs/curved_-1_3_9_2.npz` |
+| `curved/1/3/3/2` | 1.728319705638267 | 1.7284925548937564 | $1.001 \cdot 10^{-4}$ | 83,600,639 | 41,800,320 | 1862 s | 1291 s | `certs/curved_1_3_3_2.npz` |
+| `curved/1/3/5/2` | 1.0037785489980933 | 1.0038789368917824 | $1.001 \cdot 10^{-4}$ | 59,427,467 | 29,713,734 | 1456 s | 910 s | `certs/curved_1_3_5_2.npz` |
+| `curved/1/3/7/2` | 0.7119676764636623 | 0.7120388803516975 | $1.001 \cdot 10^{-4}$ | 89,305,467 | 44,652,734 | 2336 s | 1331 s | `certs/curved_1_3_7_2.npz` |
+| `curved/1/3/9/2` | 0.5522558917648972 | 0.5523111228771849 | $1.001 \cdot 10^{-4}$ | 75,221,769 | 37,610,885 | 2155 s | 1121 s | `certs/curved_1_3_9_2.npz` |
+| `curved/-1/3/4/2` (cross-check, exact value known; here $s_{\mathrm{lo}} = s^*(1 - 10^{-6})$ with $s^*$ the exact value of Theorem 2) | 1.2400683422024794 | 1.2400695823565315 | $1.001 \cdot 10^{-6}$ | 6,141,125 | 3,070,563 | 143 s | 79 s | `certs/curved_-1_3_4_2.npz` |
 
-[CALC] Cost against the gap, `curved/-1/3/5/2` (search only; the $\delta = 10^{-8}$ certificate was also replayed by `p2_check.py`, superseded by the row above): $\delta = 10^{-5}$: 7.1M nodes, 171 s; $10^{-6}$: 9.2M, 223 s; $10^{-7}$: 16.5M, 386 s; $10^{-8}$: 38.9M, 924 s (replay 414 s); $10^{-9}$: 114.4M, 2703 s. Below $10^{-7}$ the node count grows by a factor of 2.4 to 2.9 per decade of $\delta$.
+[CALC] Cost against the gap, `curved/-1/3/5/2` (search only; the $\delta = 10^{-8}$ certificate was also replayed by `p2_check.py`, superseded by its row in Table 6.1): $\delta = 10^{-5}$: 7.1M nodes, 171 s; $10^{-6}$: 9.2M, 223 s; $10^{-7}$: 16.5M, 386 s; $10^{-8}$: 38.9M, 924 s (replay 414 s); $10^{-9}$: 114.4M, 2703 s. Below $10^{-7}$ the node count grows by a factor of 2.4 to 2.9 per decade of $\delta$.
 
-[CALC] **Open within the compute limit (1 CPU-hour per case).** `curved/1/3/3/2` and `curved/1/3/5/2` at $\delta = 10^{-6}$: both searches were stopped at one hour, unfinished. `curved/1/3/3/2`: 163.3M boxes processed, 81 levels, 4,395,970 boxes still open at the last level; `curved/1/3/5/2`: 138.5M boxes, 83 levels, 9,179,143 open. In both, the search's own (untrusted) printout of the resolved volume fraction exceeded $1 - 5 \cdot 10^{-10}$, so the remaining boxes are concentrated near the optimal configurations; we expect, without having checked, that a coarser $\delta$ (e.g. $10^{-4}$) would finish. No other odd-$M$ case (`curved/-1/3/3/2`, $M = 7, 9$, other $K$, $N \ge 5$) was attempted.
+[CALC] **Upper bounds for $M = 7, 9$.** The site had no record for `curved/±1/3/7/2` and `curved/±1/3/9/2`. We ran the site's own solver from 6 random starts (120 s each), then from 8 random starts and 8 starts near the best configuration (300 s each); the best sizes of the two rounds agreed to about $10^{-13}$ (relative). Before certification the size was raised by a relative $10^{-15}$ for `curved/1/3/7/2` and `curved/1/3/9/2`, and for `curved/-1/3/9/2` the centre coordinates were scaled by $1 + 10^{-14}$ and the size raised by $2 \cdot 10^{-14}$, so that the certifier's strict containment and separation tests pass; `curved/-1/3/7/2` passed unchanged. The four configurations (`upper/*.cfg.json`) were certified by the site's certifier, which `p2_check.py` repeats, and posted to the site on 2026-12-08 as its first records for these problems. Each upper bound is only as good as this local optimisation: the gap in Table 6.1 bounds $s^*$ from both sides regardless.
+
+[CALC] **Cost and the open gap $10^{-6}$ for $K = 1$.** For $K = -1$ the search reached $\delta = 10^{-9}$ in 13 to 110 minutes. For $K = 1$ it is much slower: at $\delta = 10^{-6}$ the searches for `curved/1/3/3/2` and `curved/1/3/5/2` were stopped unfinished after 3.5 and 3.9 hours (562,992,457 boxes and 95 levels, and 575,280,817 boxes and 99 levels). The boxes per level oscillate with period 6, and the peak of each cycle was still growing by a factor of about 1.85 per cycle when the searches were stopped (61.5 million boxes at level 96 for `curved/1/3/5/2`), so we cannot estimate how long they would have needed. Table 6.1 therefore gives $10^{-4}$ for the four $K = 1$ cases. No other odd-$M$ case (other $K$, $M \ge 11$, $N \ge 5$) was attempted.
 
 [CALC] Cross-check on a case with a known answer: for `curved/-1/3/4/2` (Theorem 2, $s^* = 1.2400695822720617$) the same search proves no fit at $s^*(1 - 10^{-6})$ (6,141,125 nodes, 143 s; the certificate `certs/curved_-1_3_4_2.npz` replays with `p2_check.py`, gap to the record $\le 1.001 \cdot 10^{-6}$) and does not prove it at $s^*(1 + 10^{-4})$ within $3 \cdot 10^6$ boxes (`selftest.py`).
 
@@ -200,7 +211,7 @@ This section is the content of Proposition 4. `closed_form.py` classifies every 
 | **Theorem 2(a), disk container** | **394** | **exact: $s^* = 2h_N$** |
 | **Theorem 2(b) with Proposition 4, $M$ even, glued pair fits** | **80** | **exact: $s^* = \mathrm{side}_R(h_N)$** |
 | $M$ even, a vertex of the glued pair strictly outside a wall | 1890 | $s^* > \mathrm{side}_R(h_N)$ (Theorems 1, 2(c)) |
-| $M$ odd | 1576 | $s^* > \mathrm{side}_R(h_N)$ (Theorems 1, 2(c)); Proposition 3 for `curved/-1/3/5/2` |
+| $M$ odd | 1576 | $s^* > \mathrm{side}_R(h_N)$ (Theorems 1, 2(c)); Proposition 3 brackets $s^*$ for `curved/±1/3/M/2`, $M = 3, 5, 7, 9$ |
 
 The 394 disk cases are every odd $N$ at the seven site curvatures $K < 0$ and at $K = 10^{-6}$, and $N = 3$ also at $K = 1$ and $K = 1.225778283313099$. The 80 polygon cases are $N = 3$ with $M \in \{4, 6, 8, 10, 12\}$ at every site $K$ except `curved/-6.519717439579256/3/6/2` (49 cases), $N = 5$ with $M = 12$ ($K \le -1$, 6 cases), $M = 10$ ($-2.34 \le K \le -1$, 3 cases), $M = 8$ ($K \in \{-1.19, -1\}$), $M = 6, 8, 10, 12$ at $K = \pm 10^{-6}$, and $N = 7, 9, 11$ with $M > N$ even at $K = \pm 10^{-6}$; the full list is in `p2_cases.csv`.
 
@@ -221,7 +232,7 @@ We have not compared the lower bounds of the last two rows of the category table
 
 - Theorem 1 holds for every $P \ge 2$ (any two of the pieces), but for $P \ge 3$ it is weak: it ignores all but one piece.
 - $N$ odd is used in Lemma W and in the glued pair: for even $N$ there is no vertex opposite a side, and the farthest vertex from a point of a side is not at a fixed distance. The two-piece problems with even $N$ are not treated here.
-- For odd $M$, and for even $M$ when the glued pair does not fit, Theorem 2(c) shows only that the bound of Theorem 1 is strict (the record for `curved/-1/3/5/2` is about 4.7% above it). These cases are open apart from Table 6.1; the branch-and-bound of Section 6 should apply to them as well.
+- For odd $M$, and for even $M$ when the glued pair does not fit, Theorem 2(c) shows only that the bound of Theorem 1 is strict (the record for `curved/-1/3/5/2` is about 4.7% above it). These cases are open; the eight of Table 6.1 are bracketed, not determined; the branch-and-bound of Section 6 should apply to the others as well, with a cost that grows quickly as $\delta$ shrinks for $K = 1$.
 
 ## 9. References
 
@@ -234,12 +245,14 @@ Requirements: Python 3 with `mpmath` and `numpy`, and the site's `python/curved`
 
 ```sh
 shasum -a 256 -c SHA256SUMS                     # integrity of certificates and scripts
-python3 p2_check.py certs/*.npz                 # Table 6.1: replays every certificate (output as in check.log)
+python3 p2_check.py certs/*.npz                 # Table 6.1: replays every certificate (output as in check.log; about 3.4 CPU-hours in all on a shared machine)
 python3 closed_form.py --records $POLYPACK_RECORDS  # Section 7 / Proposition 4: categories, p2_cases.csv, record comparison (output as in closed_form.log)
 python3 selftest.py                             # tampered certificates rejected; search fails above a known optimum; Lemma W float check (selftest.log)
 python3 p2_search.py -1 5 S_LO --cert c.npz     # re-run a search; then attach_upper.py c.npz $POLYPACK_RECORDS
+                                                # (for M = 7, 9: attach_upper.py c.npz upper/curved_K_3_M_2.cfg.json)
 ```
 
 ## 11. Changelog
 
+- **Version 2 (2026-12-08).** Proposition 3 extended from `curved/-1/3/5/2` to the eight triangle cases `curved/±1/3/M/2`, $M = 3, 5, 7, 9$ (Table 6.1: $10^{-9}$ for $K = -1$, $10^{-4}$ for $K = 1$); upper configurations for $M = 7, 9$ in `upper/`; the 1-CPU-hour paragraph replaced by the cost note. Methods, checker and search code unchanged from version 1. Checked by two independent AI reviews before publication.
 - **Version 1 (2026-12-06).** Before publication the draft was checked by two independent AI reviews (mathematics, code), and revised: Theorem 2(c) (strict bound for odd $M$ and for even $M$ when the glued pair does not fit) with facts 3(g), 3(h); the classification made a computer-assisted Proposition 4; the orientation argument replacing per-box orientation tests; Table 6.1 with the $10^{-9}$ certificate.
