@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Curved polygon containment</title>
 <meta name="description" content="Proofs for the smallest regular polygon that holds one or two unit polygons on the sphere and the hyperbolic plane.">
 <style>
@@ -31,6 +34,14 @@
   a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
   a:hover { text-decoration-color: currentColor; }
   code { font-size: .85em; }
+  .proofs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0 0 .75rem; }
+  @media (max-width: 640px) { .proofs { grid-template-columns: 1fr; } }
+  .proof { display: block; border: 1px solid var(--line); border-radius: 8px; padding: .9rem 1rem; text-decoration: none; }
+  .proof:hover { border-color: var(--muted); }
+  .proof b { display: block; font-size: 1.05rem; margin: .1rem 0 .2rem; }
+  .tag { font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #f07a5a; }
+  .url { font-size: .8rem; color: var(--muted); word-break: break-all; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  .repo { font-size: .85rem; color: var(--muted); margin: 0 0 2rem; }
   footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
   footer a { margin-right: 1rem; }
 </style>
@@ -40,8 +51,16 @@
   <a class="back" href="https://jonathangun.github.io/">← Jonathan Yudi Gunawan</a>
   <h1>Curved polygon containment</h1>
   <p class="lede">What is the smallest regular polygon that holds one regular polygon of side 1, or two? On a flat page that is easy.
-    On a sphere or a hyperbolic plane the sides bend, and the answer stops being obvious. These are proofs for
-    <a href="https://polypack.fly.dev">PolyPack</a>'s curved problems.</p>
+    On a sphere or a hyperbolic plane the sides bend, and the answer stops being obvious. We wrote two proofs that settle
+    <a href="https://polypack.fly.dev">PolyPack</a>'s curved problems with one and two pieces.</p>
+
+  <div class="proofs">
+    <a class="proof" href="https://github.com/JonathanGun/curved-polygon-containment/blob/main/proof.md"><span class="tag">Proof 1</span><b>One polygon in a polygon</b>
+      <span class="url">github.com/JonathanGun/curved-polygon-containment/blob/main/proof.md</span></a>
+    <a class="proof" href="https://github.com/JonathanGun/curved-polygon-containment/blob/main/p2/proof-p2.md"><span class="tag">Proof 2</span><b>Two polygons in a polygon</b>
+      <span class="url">github.com/JonathanGun/curved-polygon-containment/blob/main/p2/proof-p2.md</span></a>
+  </div>
+  <p class="repo">Code, certificates and checkers: <a href="https://github.com/JonathanGun/curved-polygon-containment">github.com/JonathanGun/curved-polygon-containment</a></p>
 
   <div class="stats">
     <div><b>167</b><span>open problems settled</span></div>
@@ -49,7 +68,7 @@
     <div><b>474</b><span>two-piece problems solved exactly</span></div>
   </div>
 
-  <h2>One piece</h2>
+  <h2>Proof 1 · One piece</h2>
   <p>Put the piece in the middle, or move it off-centre? The proofs show where the middle is best and by how much the container can shrink.</p>
   <ul>
     <li><b>Theorem A.</b> The container's circumradius is at least the piece's. Equality when N divides M, and for disk containers.</li>
@@ -69,7 +88,7 @@
   </div>
   <p class="note">The centred piece is optimal to within 2e-9 in all eight. s is the container's side.</p>
 
-  <h2>Two pieces</h2>
+  <h2>Proof 2 · Two pieces</h2>
   <p>Two pieces with an odd number of sides. The natural guess is to glue them along a side. That works in a disk and in some even-sided containers, but never in an odd-sided one.</p>
   <ul>
     <li><b>Theorem 1.</b> Any container holding two or more unit N-gons (N odd) has circumradius at least the distance from a vertex to the opposite side.</li>
