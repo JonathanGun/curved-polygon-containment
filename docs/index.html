@@ -9,7 +9,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://jonathangun.github.io/curved-polygon-containment/">
 <meta property="og:title" content="Polygons in curved space: two proofs on the sphere and the hyperbolic plane">
-<meta property="og:description" content="Two proofs for the smallest regular polygon holding one or two unit regular polygons at constant curvature: 167 open PolyPack problems settled, 1,249 bounds proved optimal, 474 two-piece problems solved exactly.">
+<meta property="og:description" content="The smallest regular polygon that holds one or two regular polygons of side 1, on a sphere or a hyperbolic plane: two proofs.">
 <meta property="og:image" content="https://jonathangun.github.io/curved-polygon-containment/img/p2-1.png">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#151515">
@@ -18,7 +18,7 @@
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Polygons in curved space: two proofs on the sphere and the hyperbolic plane</title>
-<meta name="description" content="Two proofs for the smallest regular polygon holding one or two unit regular polygons at constant curvature: 167 open PolyPack problems settled, 1,249 bounds proved optimal, 474 two-piece problems solved exactly.">
+<meta name="description" content="The smallest regular polygon that holds one or two regular polygons of side 1, on a sphere or a hyperbolic plane: two proofs.">
 <style>
   :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; }
   @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; } }
@@ -61,9 +61,7 @@
 <main>
   <a class="back" href="https://jonathangun.github.io/">← Jonathan Yudi Gunawan</a>
   <h1>Polygons in curved space</h1>
-  <p class="lede">What is the smallest regular polygon that holds one regular polygon of side 1, or two? On a flat page that is easy.
-    On a sphere or a hyperbolic plane the sides bend, and the answer stops being obvious. We wrote two proofs that settle
-    <a href="https://polypack.fly.dev">PolyPack</a>'s curved problems with one and two pieces.</p>
+  <p class="lede">The smallest regular polygon that holds one or two regular polygons of side 1, on a sphere or a hyperbolic plane. Two proofs for <a href="https://polypack.fly.dev">PolyPack</a>'s curved problems.</p>
 
   <div class="proofs">
     <a class="proof" href="https://github.com/JonathanGun/curved-polygon-containment/blob/main/proof.md"><span class="tag">Proof 1</span><b>One polygon in a polygon</b>
@@ -73,14 +71,7 @@
   </div>
   <p class="repo">Code, certificates and checkers: <a href="https://github.com/JonathanGun/curved-polygon-containment">github.com/JonathanGun/curved-polygon-containment</a></p>
 
-  <div class="stats">
-    <div><b>167</b><span>open problems settled</span></div>
-    <div><b>1,249</b><span>site bounds proved optimal</span></div>
-    <div><b>474</b><span>two-piece problems solved exactly</span></div>
-  </div>
-
   <h2>Proof 1 · One piece</h2>
-  <p>Put the piece in the middle, or move it off-centre? The proofs show where the middle is best and by how much the container can shrink.</p>
   <ul>
     <li><b>Theorem A.</b> The container's circumradius is at least the piece's. Equality when N divides M, and for disk containers.</li>
     <li><b>Lemma B.</b> The container's apothem is at least the piece's inradius. Equality when M divides N.</li>
@@ -100,11 +91,11 @@
   <p class="note">The centred piece is optimal to within 2e-9 in all eight. s is the container's side.</p>
 
   <h2>Proof 2 · Two pieces</h2>
-  <p>Two pieces with an odd number of sides. The natural guess is to glue them along a side. That works in a disk and in some even-sided containers, but never in an odd-sided one.</p>
+  <p>Two N-gons, N odd.</p>
   <ul>
     <li><b>Theorem 1.</b> Any container holding two or more unit N-gons (N odd) has circumradius at least the distance from a vertex to the opposite side.</li>
     <li><b>Theorem 2.</b> For two pieces this is attained by the glued pair: always in a disk, in an even-sided container exactly when the pair fits, never in an odd-sided one.</li>
-    <li>With a computer-assisted classification, this gives the <b>exact optimum of 474 problems</b>.</li>
+    <li>With a computer-assisted classification: the exact optimum of 474 problems.</li>
     <li>For two triangles in odd-sided containers, a certified search brackets the optimum: within 1e-9 on the hyperbolic plane, within 1e-4 on the sphere.</li>
   </ul>
   <div class="grid">
@@ -122,9 +113,8 @@
   <h2>Check it</h2>
   <p>Read <a href="https://github.com/JonathanGun/curved-polygon-containment/blob/main/proof.md">the one-piece proof</a> and
     <a href="https://github.com/JonathanGun/curved-polygon-containment/blob/main/p2/proof-p2.md">the two-piece proof</a>.
-    Every computer-assisted case ships with interval-arithmetic certificates, an independent checker and a tamper self-test.
-    How to run them is in the <a href="https://github.com/JonathanGun/curved-polygon-containment#running-the-checks">README</a>.</p>
-  <p class="note">Written with Claude. Each part was checked by two independent AI reviews. No human mathematician has reviewed it yet.</p>
+    Computer-assisted cases come with certificates and a checker; steps are in the <a href="https://github.com/JonathanGun/curved-polygon-containment#running-the-checks">README</a>.</p>
+  <p class="note">Not yet reviewed by a mathematician.</p>
 
   <footer><a href="https://github.com/JonathanGun/curved-polygon-containment">GitHub</a><a href="https://polypack.fly.dev">PolyPack</a><a href="https://jonathangun.github.io/">Other projects</a></footer>
 </main>
